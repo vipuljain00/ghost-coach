@@ -1,0 +1,32 @@
+# IDE Settings
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# Node / Frontend Build
+**/node_modules/
+**/.next/
+**/out/
+**/build/
+.env*.local
+
+# Java / Maven Build
+**/target/
+**/.apt_generated/
+**/.classpath
+**/.project
+**/.settings/
+
+# Local AI / Agent Meta Directories
+.gemini/
+brain/
+**/AGENTS.md
+**/CLAUDE.md
+**/GEMINI.md
+
+# Logs & Temp Files
+*.log
+*.tmp
+.DS_Store

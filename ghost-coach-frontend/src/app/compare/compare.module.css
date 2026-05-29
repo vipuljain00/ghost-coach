@@ -1,0 +1,321 @@
+/* src/app/compare/compare.module.css - Side-by-Side Session Comparison and Progress Chart Styles */
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  animation: fadeIn var(--transition-normal) forwards;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 2rem 1rem;
+    gap: 2rem;
+  }
+}
+
+.titleSection {
+  text-align: center;
+}
+
+.title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: hsl(var(--foreground-muted));
+}
+
+/* Selector Bar */
+.selectorBar {
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.selectorGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.selectLabel {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: hsl(var(--foreground-muted));
+  letter-spacing: 0.05em;
+}
+
+.select {
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  outline: none;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.select:focus {
+  border-color: rgba(var(--primary-rgb), 0.5);
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1);
+}
+
+.vsBadge {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: hsl(var(--secondary-color));
+  padding: 0.4rem 0.8rem;
+  background: rgba(var(--secondary-rgb), 0.08);
+  border: 1px solid rgba(var(--secondary-rgb), 0.2);
+  border-radius: var(--radius-full);
+}
+
+@media (max-width: 768px) {
+  .selectorBar {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+  
+  .selectorGroup {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .vsBadge {
+    text-align: center;
+    align-self: center;
+  }
+}
+
+/* Comparison Layout */
+.comparisonGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .comparisonGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.compareCard {
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  border: 1px solid var(--glass-border);
+  transition: var(--transition-normal);
+}
+
+.cardActive {
+  border-color: rgba(var(--primary-rgb), 0.25);
+  background: rgba(var(--primary-rgb), 0.01);
+}
+
+.compareHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.sessionTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.sessionDate {
+  font-size: 0.75rem;
+  color: hsl(var(--foreground-muted));
+}
+
+.scoreCircle {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  border: 3px solid hsl(var(--primary-color));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.scoreExcellent { border-color: hsl(var(--success-color)); color: hsl(var(--success-color)); }
+.scoreGood { border-color: hsl(var(--secondary-color)); color: hsl(var(--secondary-color)); }
+.scoreWarning { border-color: hsl(var(--warning-color)); color: hsl(var(--warning-color)); }
+
+.detailBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.blockLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: hsl(var(--foreground-muted));
+  letter-spacing: 0.05em;
+}
+
+.blockText {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: hsl(var(--foreground-color));
+}
+
+/* Analysis Delta Cards */
+.analysisRow {
+  display: flex;
+  gap: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .analysisRow {
+    flex-direction: column;
+  }
+}
+
+.analysisBlock {
+  flex: 1;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.deltaImprovement {
+  border-left: 4px solid hsl(var(--success-color));
+  background: rgba(var(--success-color), 0.03);
+}
+
+.deltaRegression {
+  border-left: 4px solid hsl(var(--destructive-color));
+  background: hsla(var(--destructive-color), 0.03);
+}
+
+.deltaLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: hsl(var(--foreground-muted));
+}
+
+.deltaValue {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.valueImprovement {
+  color: hsl(var(--success-color));
+}
+
+.valueRegression {
+  color: hsl(var(--destructive-color));
+}
+
+.deltaDesc {
+  font-size: 0.85rem;
+  color: hsl(var(--foreground-muted));
+  line-height: 1.4;
+}
+
+/* Progress Chart Card */
+.chartCard {
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.chartHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chartTitle {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.chartContainer {
+  width: 100%;
+  height: 250px;
+  position: relative;
+}
+
+/* SVG Line Chart Specifics */
+.chartSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.gridLine {
+  stroke: var(--glass-border);
+  stroke-width: 1;
+}
+
+.chartLine {
+  stroke: url(#chartGradient);
+  stroke-width: 4;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0px 4px 10px rgba(var(--secondary-rgb), 0.3));
+}
+
+.chartArea {
+  fill: url(#areaGradient);
+}
+
+.chartPoint {
+  fill: hsl(var(--secondary-color));
+  stroke: hsl(var(--surface-color));
+  stroke-width: 3;
+  cursor: pointer;
+  transition: r var(--transition-fast);
+}
+
+.chartPoint:hover {
+  r: 8px;
+}
+
+.chartLabel {
+  font-size: 10px;
+  fill: hsl(var(--foreground-muted));
+  font-weight: 600;
+}
+
+.chartValueLabel {
+  font-size: 11px;
+  fill: hsl(var(--foreground-color));
+  font-weight: 700;
+}

@@ -1,0 +1,201 @@
+/* globals.css - Core Vanilla CSS Design System for Ghost Coach */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Fonts */
+  --font-sans: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* HSL Color Palette (Dark Theme / Sport-Tech Premium default) */
+  --bg-color: 224 71% 4%;
+  --bg-gradient-start: 224 71% 4%;
+  --bg-gradient-end: 244 54% 8%;
+  
+  --surface-color: 224 44% 8%;
+  --surface-hover: 224 44% 12%;
+  --border-color: 224 30% 16%;
+  
+  --foreground-color: 210 40% 98%;
+  --foreground-muted: 215 20% 65%;
+  --foreground-dark: 220 15% 45%;
+
+  /* Accents */
+  --primary-color: 250 84% 58%;        /* Electric Indigo */
+  --primary-hover: 250 84% 66%;
+  --primary-rgb: 99, 102, 241;
+  
+  --secondary-color: 180 100% 50%;     /* Cyber Teal */
+  --secondary-rgb: 0, 255, 255;
+  
+  --accent-color: 320 100% 60%?;       /* Hot Pink */
+  
+  /* Semantic Statuses */
+  --success-color: 142 72% 50%;
+  --warning-color: 38 92% 50%;
+  --destructive-color: 0 84% 60%;
+
+  /* Glassmorphism Defaults */
+  --glass-bg: rgba(10, 15, 30, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-blur: 16px;
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+
+  /* Transitions & Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+  
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light theme overrides (optional, can be toggled or media query) */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-color: 210 40% 98%;
+    --bg-gradient-start: 210 40% 98%;
+    --bg-gradient-end: 220 30% 94%;
+    
+    --surface-color: 0 0% 100%;
+    --surface-hover: 210 40% 96%;
+    --border-color: 214 32% 91%;
+    
+    --foreground-color: 222 47% 11%;
+    --foreground-muted: 215 16% 47%;
+    --foreground-dark: 215 16% 35%;
+
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(0, 0, 0, 0.06);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+  }
+}
+
+/* CSS Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: hsl(var(--bg-color));
+  background-image: radial-gradient(circle at 10% 20%, hsl(var(--bg-gradient-start)) 0%, hsl(var(--bg-gradient-end)) 90%);
+  color: hsl(var(--foreground-color));
+  min-height: 100%;
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--bg-color));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border-color));
+  border-radius: var(--radius-sm);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary-color));
+}
+
+/* Link Reset */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+/* Global Grid and Layout helpers */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(var(--primary-rgb), 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(var(--primary-rgb), 0.5);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Core Component utility styles */
+.animate-fade-in {
+  animation: fadeIn var(--transition-normal) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp var(--transition-normal) forwards;
+}
+
+/* Glow Accent effect classes */
+.neon-glow-primary {
+  box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.25);
+  border-color: rgba(var(--primary-rgb), 0.4) !important;
+}
+
+.neon-glow-secondary {
+  box-shadow: 0 0 20px rgba(var(--secondary-rgb), 0.25);
+  border-color: rgba(var(--secondary-rgb), 0.4) !important;
+}
+
+/* Glass panel */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glass-shadow);
+}
